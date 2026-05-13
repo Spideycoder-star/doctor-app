@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased min-h-screen;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+  ::selection { @apply bg-brand-500 text-white; }
+
+  :focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2; }
+
+  h1 { @apply text-4xl font-heading font-bold tracking-tight md:text-5xl; }
+  h2 { @apply text-3xl font-heading font-bold tracking-tight; }
+  h3 { @apply text-2xl font-heading font-semibold; }
+  h4 { @apply text-xl font-heading font-semibold; }
+}
+
+/* ========== SKELETON LOADING ========== */
+.skeleton {
+  @apply bg-slate-200 rounded;
+  background: linear-gradient(90deg, theme('colors.slate.200') 25%, theme('colors.slate.100') 50%, theme('colors.slate.200') 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+.skeleton-text { @apply skeleton h-4 rounded; }
+.skeleton-text-lg { @apply skeleton h-6 rounded; }
+.skeleton-circle { @apply skeleton rounded-full; }
+.skeleton-card { @apply skeleton rounded-xl; }
+
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+/* ========== TOAST ========== */
+.ToastViewport {
+  @apply fixed bottom-4 right-4 z-50 flex max-h-[85vh] w-full max-w-sm flex-col-reverse gap-2 p-4;
+}
+.Toast {
+  @apply bg-white border border-slate-200 rounded-xl p-4 shadow-lg;
+}
+
+/* ========== DIALOG ========== */
+.DialogOverlay {
+  @apply fixed inset-0 z-50 bg-black/50 backdrop-blur-sm;
+}
+.DialogContent {
+  @apply fixed top-1/2 left-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl;
+}
+
+/* ========== SHEET ========== */
+.SheetOverlay { @apply fixed inset-0 z-50 bg-black/50 backdrop-blur-sm; }
+.SheetContent {
+  @apply fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-white shadow-2xl;
+}
+
+/* ========== DROPDOWN ========== */
+.DropdownContent {
+  @apply min-w-[8rem] overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl;
+}
+
+/* ========== PRINT ========== */
+@media print {
+  .no-print { display: none !important; }
+  body { @apply bg-white text-black; }
+}

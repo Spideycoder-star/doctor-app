@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# build
+build/
+dist/
+
+# environment
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# debug
+npm-debug.log*
+
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# supabase
+supabase/.temp
+supabase/migrations_lockfile.hash
+supabase/seed.sql
+supabase/kong*.yaml
+supabase/vault*.yaml
+supabase/.gitignore
